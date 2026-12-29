@@ -1,0 +1,44 @@
+# Agent & System
+.agent
+.gemini
+ACTIVITY_LOG.md
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Training & Memory
+training/
+*.mp4
+*.mkv
+*.avi
+*.mov
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ejecuciones y memoria local
+runs/
+memory/procedure.json
+
+# Guion personal de la demo (no publicar)
+docs/GUION.md
+
+# cobertura
+.coverage
+htmlcov/
+
+# Buzón local del puente con Copilot
+exchange/
