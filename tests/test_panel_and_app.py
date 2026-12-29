@@ -271,7 +271,7 @@ def test_the_hover_animation_goes_through_intermediate_colours_and_back(panel):
 
     panel.deiconify()  # los eventos del ratón necesitan la ventana mapeada
     button = ctk.CTkButton(panel)
-    button.pack()
+    button.place(x=0, y=0)  # pack no le deja sitio en pantallas pequeñas (CI)
     panel.update()
     interactive(button, lambda: "#000000", lambda: "#646464", "#FFFFFF", animate=True)
     seen, configure = [], button.configure
