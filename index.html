@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vergil IA</title>
+<meta name="description" content="Desktop AI agent prototype: plans a written goal with Gemini vision, fills a form in its demo app step by step and verifies the result. Python, Windows.">
+<link rel="canonical" href="https://userlg.github.io/vergil-ia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vergil IA">
+<meta property="og:description" content="Desktop AI agent prototype: plans a written goal with Gemini vision, fills a form in its demo app step by step and verifies the result. Python, Windows.">
+<meta property="og:url" content="https://userlg.github.io/vergil-ia/">
+<style>
+  :root { --bg:#fff; --card:#f6f8fa; --text:#1f2328; --muted:#59636e; --accent:#0969da; --line:#d1d9e0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#9198a1; --accent:#58a6ff; --line:#30363d; }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 system-ui, "Segoe UI", sans-serif }
+  main, header, footer { max-width:860px; margin:0 auto; padding:0 24px }
+  header { padding-top:72px; padding-bottom:24px }
+  h1 { font-size:clamp(2rem, 5vw, 3rem); line-height:1.15; margin:0 0 12px; text-wrap:balance }
+  h2 { font-size:1.35rem; margin:56px 0 16px }
+  header p { color:var(--muted); font-size:1.2rem; margin:0 0 28px; max-width:60ch }
+  p, li { max-width:68ch }
+  a.button { display:inline-block; padding:10px 20px; border-radius:8px; background:var(--accent); color:var(--bg);
+             font-weight:600; text-decoration:none }
+  a.button:focus-visible { outline:3px solid var(--text); outline-offset:3px }
+  video, img, iframe { display:block; width:100%; border:1px solid var(--line); border-radius:12px }
+  iframe.wide { --w:min(1120px, 100vw - 32px); width:var(--w); margin-left:calc((100% - var(--w)) / 2);
+                height:clamp(560px, 80vw, 980px) }
+  main a { color:var(--accent) }
+  main a.button { color:var(--bg) }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto }
+  footer { margin-top:72px; padding-bottom:40px; color:var(--muted); font-size:.9rem }
+  footer a { color:var(--accent) }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vergil IA</h1>
+  <p>Desktop AI agent prototype: plans a written goal with Gemini vision, fills a form in its demo app step by step and verifies the result. Python, Windows.</p>
+  <a class="button" href="https://github.com/userlg/vergil-ia">View the code</a>
+</header>
+<main>
+<section>
+<h2>Demo</h2>
+<video controls preload="metadata" poster="poster.jpg" src="demo-sfx.mp4"></video>
+</section>
+<section>
+<h2>What it is</h2>
+<p>A desktop agent prototype. You write a goal; it plans with Gemini, fills a form in its demo application step by step, verifies each step and checks the saved record in code. The video shows the live simulation from the control panel; the interface is in Spanish. In this simulation the system mouse and keyboard are not used: the demo app checks each step and Gemini verifies the final result. Only tested with its own demo application.</p>
+</section>
+<section>
+<h2>Highlights</h2>
+<ul><li>Plan, act and verify loop with replanning when something gets in the way</li><li>Simulation by default, emergency stop with Esc, captures only the demo window</li><li>Final check of the saved record in code, without AI</li><li>118 tests that need no API key, network or mouse</li></ul>
+</section>
+<section>
+<h2>Architecture</h2>
+<iframe class="wide" src="architecture.html" title="Architecture" loading="lazy"></iframe>
+<p><a href="architecture.html">Open the interactive diagram</a></p>
+</section>
+<section>
+<h2>Install</h2>
+<pre><code>git clone https://github.com/userlg/vergil-ia
+cd vergil-ia
+python -m venv .venv
+.venv\Scripts\pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+.venv\Scripts\python main.py</code></pre>
+</section>
+</main>
+<footer><a href="https://github.com/userlg/vergil-ia">https://github.com/userlg/vergil-ia</a></footer>
+</body>
+</html>
